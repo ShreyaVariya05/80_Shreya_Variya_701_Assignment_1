@@ -1,0 +1,47 @@
+
+----- index.html -----
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AJAX call from HTML</title>
+  </head>
+  <body>
+    <h1>AJAX call from HTML</h1>
+    <button onclick="getResponse()">Click it for getting response</button>
+    <h4 id="response"></h4>
+  </body>
+  <script>
+    function getResponse() {
+      fetch("/gethello")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("response").innerHTML = data;
+        });
+    }
+  </script>
+</html>
+
+----- server.js -----
+const http = require("http");
+const fs = require("fs");
+
+const server = http.createServer((req, res) => {
+  if (req.url == "/") {
+    fs.readFile("index.html", (err, data) => {
+      res.writeHead(200, { "content-type": "text/html" });
+      res.end(data);
+    });
+  } else if (req.url == "/gethello" && req.method == "GET") {
+    res.writeHead(200, { "content-type": "text/plain" });
+    res.end("Hello Node JS!!");
+  } else {
+    res.writeHead(200, { "content-type": "text/html" });
+    res.end("<h1>404: Page Not Found.</h1>");
+  }
+});
+
+server.listen(8080, (req, res) => {
+  console.log("Server is listen from port - 8080");
+});

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AJAX call from HTML</title>
+  </head>
+  <body>
+    <h1>AJAX call from HTML</h1>
+    <button onclick="getResponse()">Click it for getting response</button>
+    <h4 id="response"></h4>
+  </body>
+  <script>
+    function getResponse() {
+      fetch("/gethello")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("response").innerHTML = data;
+        });
+    }
+  </script>
+</html>
